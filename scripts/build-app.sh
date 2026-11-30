@@ -2,6 +2,7 @@
 # Builds Ledge.app (an agent app: no Dock icon) into ./build
 set -euo pipefail
 cd "$(dirname "$0")/.."
+VERSION="0.3.0"
 # Prefer full Xcode (needed for SwiftUI macros such as @State) without changing xcode-select.
 if [ -z "${DEVELOPER_DIR:-}" ] && [ -d /Applications/Xcode.app ]; then
   export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
@@ -19,7 +20,9 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleIdentifier</key><string>ee.qtech.ledge</string>
   <key>CFBundleName</key><string>Ledge</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.2</string>
+  <key>CFBundleShortVersionString</key><string>$VERSION</string>
+  <key>CFBundleVersion</key><string>$VERSION</string>
+  <key>NSHumanReadableCopyright</key><string>© 2026 Qtech.ee · MIT License</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSUIElement</key><true/>
   <key>NSHighResolutionCapable</key><true/>
