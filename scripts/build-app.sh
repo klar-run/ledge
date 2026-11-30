@@ -2,7 +2,7 @@
 # Builds Ledge.app (an agent app: no Dock icon) into ./build
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="0.3.1"
+VERSION="0.3.2"
 # Prefer full Xcode (needed for SwiftUI macros such as @State) without changing xcode-select.
 if [ -z "${DEVELOPER_DIR:-}" ] && [ -d /Applications/Xcode.app ]; then
   export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
