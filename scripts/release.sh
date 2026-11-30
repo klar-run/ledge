@@ -24,12 +24,43 @@ codesign --force --options runtime --timestamp --entitlements Resources/Ledge.en
 codesign --verify --strict --verbose=2 "$APP"
 
 echo "▸ Making the disk image"
-STAGE="build/dmg"
-rm -rf "$STAGE" "$DMG"
-mkdir -p "$STAGE"
-cp -R "$APP" "$STAGE/"
-ln -s /Applications "$STAGE/Applications"
-hdiutil create -volname "Ledge $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG" >/dev/null
+# A writable image first, so Finder can lay out the window: background, icon size and positions.
+rm -f "$DMG" build/rw.dmg
+[ -f Resources/dmg/background.tiff ] || scripts/make-dmg-background.sh
+hdiutil create -size 40m -fs HFS+ -volname "Ledge" -ov build/rw.dmg >/dev/null
+MOUNT="$(hdiutil attach build/rw.dmg -readwrite -noverify -noautoopen | awk -F'\t' '/\/Volumes\//{print $NF}')"
+cp -R "$APP" "$MOUNT/"
+ln -s /Applications "$MOUNT/Applications"
+mkdir "$MOUNT/.background"
+cp Resources/dmg/background.tiff "$MOUNT/.background/background.tiff"
+cp Resources/AppIcon.icns "$MOUNT/.VolumeIcon.icns"
+SetFile -a C "$MOUNT" 2>/dev/null || true
+osascript <<APPLESCRIPT
+tell application "Finder"
+  tell disk "Ledge"
+    open
+    set current view of container window to icon view
+    set toolbar visible of container window to false
+    set statusbar visible of container window to false
+    set the bounds of container window to {200, 120, 860, 548}
+    set opts to the icon view options of container window
+    set arrangement of opts to not arranged
+    set icon size of opts to 128
+    set text size of opts to 13
+    set background picture of opts to file ".background:background.tiff"
+    set position of item "Ledge.app" of container window to {170, 214}
+    set position of item "Applications" of container window to {490, 214}
+    update without registering applications
+    delay 1
+    close
+  end tell
+end tell
+APPLESCRIPT
+chmod -Rf go-w "$MOUNT" 2>/dev/null || true
+sync
+hdiutil detach "$MOUNT" -quiet || { sleep 2; hdiutil detach "$MOUNT" -force -quiet; }
+hdiutil convert build/rw.dmg -format UDZO -imagekey zlib-level=9 -o "$DMG" >/dev/null
+rm -f build/rw.dmg
 codesign --sign "$IDENTITY" --timestamp "$DMG"
 
 echo "▸ Notarizing (takes a few minutes)"

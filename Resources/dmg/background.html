@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- The installer window's background. Rendered by scripts/make-dmg-background.sh at 1x and 2x (660×400 pt). -->
+<html><head><meta charset="utf-8"><style>
+  html, body { margin: 0; width: 660px; height: 400px; overflow: hidden; }
+  body { background: #0B0D13; font-family: -apple-system, "SF Pro Display", system-ui, sans-serif; color: #fff; position: relative; }
+  .glow { position: absolute; border-radius: 50%; filter: blur(60px); }
+  .a { width: 420px; height: 420px; left: -120px; top: 170px; background: radial-gradient(circle, rgba(123,77,255,.85), transparent 65%); }
+  .b { width: 380px; height: 380px; right: -110px; top: 120px; background: radial-gradient(circle, rgba(255,79,163,.6), transparent 65%); }
+  .c { width: 420px; height: 300px; left: 140px; top: 300px; background: radial-gradient(circle, rgba(255,138,61,.5), transparent 65%); }
+  .notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 236px; height: 30px; background: #000;
+           border-radius: 0 0 12px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .notch::before, .notch::after { content: ""; position: absolute; top: 0; width: 8px; height: 8px; background: radial-gradient(circle at 0 100%, transparent 7.5px, #000 8px); }
+  .notch::before { left: -8px; transform: scaleX(-1); } .notch::after { right: -8px; }
+  .notch .ring { position: absolute; left: 22px; top: 8px; width: 14px; height: 14px; border-radius: 50%; padding: 2.5px; box-sizing: border-box;
+    background: conic-gradient(#B36BFF, #FF5FB0, #FF9A4D, #4DC9FF, #B36BFF); -webkit-mask: radial-gradient(circle, transparent 4.5px, #000 5px); }
+  .notch .cam { position: absolute; left: 50%; top: 10px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #141826; }
+  .notch .txt { position: absolute; right: 18px; top: 8px; font: 600 12px -apple-system, "SF Pro Text", system-ui; color: #FF8CC6; }
+  h1 { position: absolute; top: 58px; width: 100%; text-align: center; margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.01em; color: rgba(255,255,255,.94); }
+  .arrow { position: absolute; left: 250px; top: 176px; width: 160px; height: 70px; }
+  .plate { position: absolute; top: 132px; width: 168px; height: 196px; border-radius: 34px; background: rgba(255,255,255,.06);
+           box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.07); }
+  .p1 { left: 86px; } .p2 { left: 406px; }
+  /* Finder draws icon labels in dark text over a custom background, so each label sits on a light pill */
+  .pill { position: absolute; top: 286px; height: 24px; border-radius: 12px; background: rgba(255,255,255,.88);
+          box-shadow: 0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 #fff; transform: translateX(-50%); }
+  .l1 { left: 170px; width: 74px; } .l2 { left: 490px; width: 112px; }
+  .hint { position: absolute; bottom: 26px; width: 100%; text-align: center; font-size: 13px; color: rgba(255,255,255,.6); }
+  kbd { font: 600 12px -apple-system, "SF Pro Text", system-ui; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+        border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; margin: 0 1px; }
+</style></head><body>
+  <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+  <div class="notch"><span class="ring"></span><span class="cam"></span><span class="txt">Install</span></div>
+  <h1>Drag Ledge to Applications</h1>
+  <div class="plate p1"></div><div class="plate p2"></div>
+  <div class="pill l1"></div><div class="pill l2"></div>
+  <svg class="arrow" viewBox="0 0 160 70" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#B36BFF"/><stop offset=".45" stop-color="#FF5FB0"/><stop offset=".75" stop-color="#FF9A4D"/><stop offset="1" stop-color="#4DC9FF"/></linearGradient></defs>
+    <path d="M12 44 C 52 12, 104 12, 140 38" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+    <path d="M128 26 L142 40 L124 46" fill="none" stroke="#4DC9FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="hint">Then press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>L</kbd> and Ledge drops down from the notch.</div>
+</body></html>
