@@ -73,3 +73,11 @@ import Testing
         #expect(tools.last == bad)
     }
 }
+
+@Suite struct PreviewTextTests {
+    /// Regression: multi-line clipboard text (formatted JSON) showed as just `"{...` in the AI tab.
+    @Test func oneLineCollapsesWhitespace() {
+        #expect("{\n  \"id\" : 42,\n  \"ok\" : true\n}".oneLine == "{ \"id\" : 42, \"ok\" : true }")
+        #expect("  a\t\tb  ".oneLine == "a b")
+    }
+}

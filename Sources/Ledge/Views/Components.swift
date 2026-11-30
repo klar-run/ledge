@@ -235,6 +235,11 @@ struct PulseDots: View {
     }
 }
 
+extension String {
+    /// Collapses line breaks and runs of spaces, for one-line previews of copied text.
+    var oneLine: String { split(whereSeparator: \.isWhitespace).joined(separator: " ") }
+}
+
 // MARK: - Drag & drop helper
 
 func loadFileURLs(_ providers: [NSItemProvider], completion: @escaping @MainActor ([URL]) -> Void) {

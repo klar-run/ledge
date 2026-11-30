@@ -91,7 +91,7 @@ private struct DevToolsCard: View {
             HStack(spacing: 6) {
                 Image(systemName: last.ok ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                     .foregroundStyle(last.ok ? AnyShapeStyle(palette.gradient(.devTools)) : AnyShapeStyle(.orange))
-                Text(last.text.replacingOccurrences(of: "\n", with: " "))
+                Text(last.text.oneLine)
                     .font(.system(size: 11, design: .monospaced))
                     .foregroundStyle(.white.opacity(last.ok ? 0.75 : 0.6))
                     .lineLimit(1).truncationMode(.middle)
@@ -351,7 +351,7 @@ private struct ClipRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                Text(text.replacingOccurrences(of: "\n", with: " "))
+                Text(text.oneLine)
                     .font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.85)).lineLimit(1)
                 Spacer(minLength: 0)
                 Image(systemName: copied ? "checkmark" : "doc.on.doc")

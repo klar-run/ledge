@@ -37,7 +37,7 @@ struct AIView: View {
     private var quickActions: some View {
         HStack(spacing: 6) {
             Image(systemName: "doc.on.clipboard").font(.system(size: 10, weight: .bold)).foregroundStyle(.white.opacity(0.4))
-            Text(clip.map { "“\($0.prefix(40))\($0.count > 40 ? "…" : "")”" } ?? "Clipboard is empty")
+            Text(clip.map { c in let flat = c.oneLine; return "“\(flat.prefix(40))\(flat.count > 40 ? "…" : "")”" } ?? "Clipboard is empty")
                 .font(.system(size: 11)).foregroundStyle(.white.opacity(0.45)).lineLimit(1)
                 .layoutPriority(-1)
             Spacer(minLength: 4)
