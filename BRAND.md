@@ -34,9 +34,13 @@ Same voice as the other Klar apps.
 
 ## Visual identity
 
-The mark is the island's own outline: the notch shape with concave top shoulders, drawn in black, with a
-thin spectrum edge, the same glow that runs around the island while AI works. Closed, Ledge is invisible.
-The only color comes from what's happening in it.
+**The mark is the ring.** When Ledge is closed and something is running, a small spectrum ring sits left of the
+camera: that live-activity ring is the logo. On the app icon it glows on a near-black squircle, the colour of the
+island itself. `scripts/make-mark.py` writes `Resources/Brand/icon.svg` (app icon, macOS grid) and
+`Resources/Brand/mark.svg` (full-bleed logo); `scripts/make-icon.sh` turns the icon into `AppIcon.icns`.
+
+The spectrum runs clockwise from 12 o'clock: violet, pink, orange, blue, back to violet. Closed, Ledge is pure
+black so it disappears into the camera notch; the only colour comes from what's happening in it.
 
 | Token | Value | Use |
 |---|---|---|
